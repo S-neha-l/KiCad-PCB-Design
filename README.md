@@ -123,14 +123,20 @@ placed on either side of the crystal body, keeping load-cap-to-GND return
 paths short.
 
 ### USB Differential Routing
-D+/D- traces from the USB-C receptacle (J2) to PA12/PA11 are routed with
-matching trace widths as a coupled pair. A meander/jog shape is visible on
-one of the two traces in the copper layer plot, consistent with an intent
-to length-match the pair; **however, the two trace lengths have not been
-numerically measured or confirmed equal**, and differential impedance has
-not been checked against the board's actual stack-up. Length matching
-alone does not guarantee a controlled-impedance pair; that depends on
-trace width, spacing, and the dielectric/copper stack-up together.
+D+/D- traces from the USB-C receptacle (J2) to PA12/PA11 are routed with 
+matching trace widths as a coupled pair. Length matching was confirmed 
+using KiCad's Net Inspector:
+
+/USB_D+   Track Length: 13.0289 mm
+/USB_D-   Track Length: 13.0561 mm
+Skew: 0.0272 mm
+
+This skew is well within acceptable tolerance for USB 2.0 full-speed 
+signaling. Differential impedance (trace width/spacing v/s the board's 
+actual dielectric/copper stack-up) has not been separately calculated,
+length matching alone does not guarantee a controlled impedance, so 
+that remains an open item if higher-speed signaling is ever needed, but 
+is not a concern for standard USB 2.0 FS operation.
 
 ---
 
@@ -162,8 +168,9 @@ edge clearances meet them.
   ~6.5 pF of stray capacitance; not confirmed against the crystal's full
   datasheet or STM32 oscillator design guidelines.
 - No TVS diode for ESD/transient protection : PTC fuse only.
-- USB D+/D- length-matching is visually apparent but not numerically
-  measured or impedance-verified.
+- USB D+/D- length-matching is confirmed via Net Inspector (0.0272 mm skew
+  ,see Section 2). Differential impedance was not separately calculated
+  against the stack-up.
 - No stitching vias, since only the bottom layer carries a GND pour.
 - The USB-C connector's custom footprint has not been checked against the
   HRO manufacturer's mechanical drawing (pad/slot geometry).
