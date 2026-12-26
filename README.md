@@ -101,7 +101,7 @@ bands, actual widths observed in the PCB file:
 |---|---|---|
 | +3.3V / +5V | 0.2 – 0.5 mm | Wider (0.3–0.5mm) on the main supply runs near the regulator and USB input; narrows to the 0.2mm minimum on short stub connections |
 | GND | 0.2 – 0.4 mm (plus full bottom-layer pour) | Most of the GND return path is via the copper pour, not traces; track widths here are mainly short stub connections |
-| Signal (SWD, I2C, crystal) | 0.2 mm | Held at the standard minimum — adequate for low-current digital signals |
+| Signal (SWD, I2C, crystal) | 0.2 mm | Held at the standard minimum, adequate for low-current digital signals |
 | USB D+/D- | 0.2 – 0.25 mm | Kept consistent between the pair |
 
 **Note:** these are the actual widths present in the file, not a
