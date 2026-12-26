@@ -138,6 +138,13 @@ length matching alone does not guarantee a controlled impedance, so
 that remains an open item if higher-speed signaling is ever needed, but 
 is not a concern for standard USB 2.0 FS operation.
 
+Differential impedance was estimated using KiCad's PCB Calculator 
+(coupled microstrip model, W=0.2mm, S=0.2mm, T=0.035mm, εr=4.5), giving 
+Zdiff ≈ 116Ω; noticeably above the standard 90Ω ±10% USB 2.0 target. 
+(Note: this used an assumed substrate height of 0.2mm) As it stands, 
+trace width/spacing have not been tuned to hit a controlled 90Ω differential 
+target.
+
 ---
 
 ## 3. Verification & Trade-offs
@@ -169,8 +176,10 @@ edge clearances meet them.
   datasheet or STM32 oscillator design guidelines.
 - No TVS diode for ESD/transient protection : PTC fuse only.
 - USB D+/D- length-matching is confirmed via Net Inspector (0.0272 mm skew
-  ,see Section 2). Differential impedance was not separately calculated
-  against the stack-up.
+  ,see Section 2). Differential impedance was estimated at ≈116Ω using
+  KiCad's PCB Calculator, above the 90Ω USB 2.0 target, this used an assumed
+  substrate height and should be re-verified against the actual board stackup;
+  trace geometry has not been tuned for controlled impedance.
 - No stitching vias, since only the bottom layer carries a GND pour.
 - The USB-C connector's custom footprint has not been checked against the
   HRO manufacturer's mechanical drawing (pad/slot geometry).
